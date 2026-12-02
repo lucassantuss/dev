@@ -1,0 +1,69 @@
+.nav {
+    position: fixed; z-index: 1000; left: 0; right: 0; top: max(12px, env(safe-area-inset-top));
+    pointer-events: none;
+}
+.nav__bar {
+    width: min(1040px, 100% - 24px); height: 58px; margin-inline: auto; padding: 0 8px 0 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-radius: 99px; pointer-events: auto; isolation: isolate; position: relative;
+}
+/* o vidro fica no ::before: backdrop-filter no próprio elemento prenderia o menu mobile à barra */
+.nav__bar::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(29, 29, 31, 0.07), 0 10px 30px -18px rgba(29, 29, 31, 0.35);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; font-weight: 800; letter-spacing: -0.03em; font-size: 1.12rem; }
+.logo__mark { width: 32px; height: 32px; }
+
+.nav__menu { display: flex; align-items: center; gap: 4px; }
+.nav__menu a { padding: 9px 15px; border-radius: 99px; font-size: 0.92rem; font-weight: 500; color: #3a3a40; transition: color 0.25s, background-color 0.25s; }
+.nav__menu a:hover, .nav__menu a[aria-current] { color: var(--ink); background: rgba(29, 29, 31, 0.06); }
+.nav__menu a.nav__cta { margin-left: 8px; background: var(--ink); color: var(--white); }
+.nav__menu a.nav__cta:hover { background: #000; }
+
+.nav__toggle { display: none; width: 44px; height: 44px; position: relative; z-index: 2; }
+.nav__toggle span { position: absolute; left: 12px; width: 20px; height: 1.75px; border-radius: 2px; background: var(--ink); transition: transform 0.4s var(--ease); }
+.nav__toggle span:first-child { top: 18px; }
+.nav__toggle span:last-child { top: 25px; }
+.nav__toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+@media (max-width: 880px) {
+    .js .nav__toggle { display: block; }
+
+    .js .nav__menu {
+        position: fixed; inset: 0; z-index: 1; height: 100vh; height: 100dvh; overflow-y: auto;
+        flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0;
+        padding: 104px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+        background: #fafafc;
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity 0.35s var(--ease), visibility 0s 0.35s;
+    }
+    .js .nav__menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s var(--ease); }
+    .js .nav__menu a {
+        padding: 18px 0; border-radius: 0; border-bottom: 1px solid var(--line);
+        font-size: 2rem; font-weight: 700; letter-spacing: -0.035em; color: var(--ink);
+        transform: translateY(18px); opacity: 0;
+        transition: transform 0.5s var(--ease), opacity 0.4s;
+    }
+    .js .nav__menu a:hover, .js .nav__menu a[aria-current] { background: none; }
+    .js .nav__menu a[aria-current] { color: var(--violet); }
+    .js .nav__menu.is-open a { transform: none; opacity: 1; }
+    .js .nav__menu.is-open a:nth-child(2) { transition-delay: 0.04s; }
+    .js .nav__menu.is-open a:nth-child(3) { transition-delay: 0.08s; }
+    .js .nav__menu.is-open a:nth-child(4) { transition-delay: 0.12s; }
+    .js .nav__menu.is-open a:nth-child(5) { transition-delay: 0.16s; }
+    .js .nav__menu a.nav__cta {
+        margin: auto 0 0; flex-shrink: 0; padding: 17px; border: 0; border-radius: 99px;
+        text-align: center; font-size: 1.05rem; letter-spacing: 0; background: var(--ink); color: var(--white);
+    }
+
+    /* sem JavaScript: links continuam acessíveis numa linha rolável */
+    html:not(.js) .nav { position: absolute; }
+    html:not(.js) .nav__bar { height: auto; flex-wrap: wrap; padding-block: 10px; border-radius: 22px; }
+    html:not(.js) .nav__menu { flex-wrap: wrap; }
+}

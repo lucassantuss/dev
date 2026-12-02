@@ -1,0 +1,17 @@
+/* Ponto de entrada do CSS. A ordem importa: base → componentes → seções. */
+@import "./base/tokens.css";
+@import "./base/reset.css";
+@import "./base/typography.css";
+@import "./components/button.css";
+@import "./components/navbar.css";
+@import "./components/devices.css";
+@import "./components/checks.css";
+@import "./components/footer.css";
+@import "./components/whatsapp.css";
+@import "./sections/hero.css";
+@import "./sections/services.css";
+@import "./sections/glass.css";
+@import "./sections/process.css";
+@import "./sections/projects.css";
+@import "./sections/about.css";
+@import "./sections/contact.css";

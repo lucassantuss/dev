@@ -1,0 +1,12 @@
+.window { border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.1), 0 50px 90px -45px rgba(36, 24, 96, 0.45); overflow: hidden; }
+.window__bar { display: grid; grid-template-columns: repeat(3, 9px) 1fr 43px; align-items: center; gap: 6px; padding: 10px 14px; background: #f1f1f4; }
+.window__bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfcfd6; }
+.window__url { justify-self: center; max-width: 100%; padding: 3px 18px; border-radius: 8px; background: var(--white); font-size: 0.75rem; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window--dark { background: #140d08; }
+.window--dark .window__bar { background: #26201d; }
+.window--dark .window__bar i { background: #574e49; }
+.window--dark .window__url { background: #140d08; color: #c9c1bc; }
+
+.phone { padding: 6px; border-radius: 15% / 7.2%; background: #17171a; box-shadow: inset 0 0 0 1px #4b4b52, 0 40px 60px -30px rgba(16, 10, 50, 0.6); }
+.phone__screen { aspect-ratio: 480 / 1039; border-radius: 13% / 6%; overflow: hidden; background: var(--white); }
+.phone__screen img { width: 100%; height: 100%; object-fit: cover; }

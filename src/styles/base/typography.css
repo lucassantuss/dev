@@ -1,0 +1,14 @@
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 7.4vw, 6.25rem); line-height: 1; letter-spacing: -0.045em; }
+h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.04em; }
+h3 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.14; letter-spacing: -0.025em; }
+p { color: var(--graphite); text-wrap: pretty; }
+
+.wrap { width: min(1160px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.heading { text-align: center; }
+.heading h2 { max-width: 15ch; margin-inline: auto; }
+.heading p { max-width: 600px; margin: 24px auto 0; font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.55; }
+
+/* máscaras de linha criadas pelo SplitText: folga para acentos e descendentes */
+.line-mask { padding-block: 0.08em; margin-block: -0.08em; }

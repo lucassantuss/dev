@@ -1,0 +1,7 @@
+.contact { background: var(--mist); }
+.contact__panel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: min(820px, 92svh); padding-block: 110px; background: var(--night); color: var(--white); text-align: center; }
+.contact__glow { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(closest-side at 50% 88%, #6d35e8, transparent), radial-gradient(closest-side at 22% 78%, rgba(37, 99, 235, 0.85), transparent), radial-gradient(closest-side at 80% 72%, rgba(37, 99, 235, 0.55), transparent); }
+.contact h2 { max-width: 13ch; margin-inline: auto; font-size: clamp(2.7rem, 7vw, 6rem); }
+.contact p { max-width: 600px; margin: 28px auto 0; color: rgba(255, 255, 255, 0.86); font-size: clamp(1.08rem, 1.6vw, 1.3rem); }
+.contact .btn { margin-top: 40px; min-width: 260px; min-height: 58px; }
+@media (max-width: 560px) { .contact .btn { min-width: 0; } }

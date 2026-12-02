@@ -1,0 +1,7 @@
+.checks { display: grid; gap: 10px; margin-top: 24px; }
+.checks li { position: relative; padding-left: 28px; font-size: 0.98rem; font-weight: 500; overflow-wrap: anywhere; }
+.checks li::before {
+    content: ""; position: absolute; left: 3px; top: 0.4em; width: 6px; height: 11px;
+    border: solid var(--violet); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.checks--light li::before { border-color: #cbb5ff; }

@@ -1,0 +1,26 @@
+.projects { padding-top: var(--space); }
+.project__showcase { display: grid; place-items: center; padding: clamp(56px, 7vw, 96px) var(--gutter) 0; }
+.project__device { position: relative; width: min(1120px, 100%, 150svh); padding: 0 4% 5% 0; }
+.project__media { aspect-ratio: 1268 / 593; overflow: hidden; }
+.project__media img { width: 100%; height: 100%; object-fit: cover; }
+.project__phone { position: absolute; right: 0; bottom: 0; width: 18%; padding: clamp(3px, 0.6vw, 7px); }
+
+.project__info { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
+.project__info h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.project__type { margin-top: 12px; font-weight: 600; color: var(--violet); }
+.project__info div > p:first-child { font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
+.project__info .actions { margin-top: 28px; }
+
+.next { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: clamp(24px, 5vw, 80px); margin-top: var(--space); padding-block: clamp(56px, 7vw, 96px) var(--space); border-top: 1px solid var(--line); }
+.next h3 { font-size: clamp(2.2rem, 4.8vw, 4rem); line-height: 1.04; letter-spacing: -0.04em; }
+.next .btn { margin-top: 28px; }
+
+@media (max-width: 760px) {
+    .project__showcase { padding-inline: 16px; }
+    .project__device { padding: 0 0 0; width: 100%; }
+    /* no celular a janela ganha altura e o aparelho se sobrepõe a ela */
+    .project__media { aspect-ratio: 4 / 3.6; }
+    .project__media img { object-position: 38% top; }
+    .project__phone { position: relative; width: 52%; margin: -22% 0 0 auto; right: 4%; }
+    .project__info, .next { grid-template-columns: 1fr; }
+}
