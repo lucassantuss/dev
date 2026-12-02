@@ -2,20 +2,6 @@
 
 Landing page de criação de sites, em HTML, CSS e JavaScript puros, com animações GSAP + ScrollTrigger.
 
-## Como publicar
-
-Os arquivos finais (`index.html`, `css/styles.css`, `js/main.js`) já estão gerados. Basta enviar a pasta para o GitHub/hospedagem.
-
-## Como editar
-
-O código-fonte fica em `src/`. Depois de editar, gere os arquivos finais:
-
-```bash
-npm install
-npm run build   # gera index.html, css/styles.css e js/main.js
-npm run watch   # rebuild automático ao salvar
-```
-
 ## Estrutura
 
 ```
